@@ -23,7 +23,9 @@ import {
   curriculumNoEncontrado,
   correoNoExiste,
   codigoInvalido,
+  codigoMuyPronto,
 } from "../entities/postulacionVoluntarioErrors.js";
+
 import { dominioRecibeCorreos } from "./correoExiste.js";
 import { crearCodigo, codigoEsValido, borrarCodigo } from "./codigoCorreoService.js";
 import { enviarCodigoVerificacion } from "./correoService.js";
@@ -48,6 +50,8 @@ export async function enviarCodigoPostulacion(email) {
   if (!(await dominioRecibeCorreos(email))) throw correoNoExiste();
 
   const codigo = crearCodigo(email);
+  if (!codigo) throw codigoMuyPronto();
+
   await enviarCodigoVerificacion(email, codigo);
 }
 

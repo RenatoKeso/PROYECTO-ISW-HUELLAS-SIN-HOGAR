@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { escaparHtml } from "./correoAdopcionService.js";
 
 
 const hayCorreoConfigurado = Boolean(process.env.CORREO_USUARIO && process.env.CORREO_CLAVE);
@@ -56,7 +57,7 @@ export async function enviarCorreoRevision(postulacion) {
           <div style="background: #f7f3ea; padding: 20px; border-radius: 0 0 12px 12px;">
             <p>Hola <b>${postulacion.nombre}</b>,</p>
             <p>Revisamos tu postulación y por ahora no podemos aceptarla.</p>
-            <p><b>Motivo:</b> ${postulacion.motivoRechazo}</p>
+            <p><b>Motivo:</b> ${escaparHtml(postulacion.motivoRechazo)}</p>
             <p>Puedes volver a postular más adelante. ¡Gracias por tu interés en ayudar!</p>
           </div>
         </div>`,

@@ -66,9 +66,9 @@ export async function deshacer(request, response) {
 }
 
 export async function verCurriculum(request, response) {
-  const { curriculum, curriculumNombre } = await obtenerCurriculum(request.params.id);
+  const { curriculum } = await obtenerCurriculum(request.params.id);
 
   response.setHeader("Content-Type", "application/pdf");
-  response.setHeader("Content-Disposition", `inline; filename="${curriculumNombre}"`);
+  response.setHeader("Content-Disposition", `inline; filename="curriculum-${request.params.id}.pdf"`);
   return response.send(Buffer.from(curriculum));
 }
