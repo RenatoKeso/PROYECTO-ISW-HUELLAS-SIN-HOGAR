@@ -86,3 +86,11 @@ export function codigoInvalido() {
     400,
   );
 }
+
+export function codigoMuyPronto() {
+  return new PostulacionVoluntarioError(
+    "CODIGO_MUY_PRONTO",
+    "Ya te enviamos un código. Espera un minuto antes de pedir otro",
+    429,
+  );
+}

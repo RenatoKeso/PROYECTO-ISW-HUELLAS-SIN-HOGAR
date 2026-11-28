@@ -23,3 +23,11 @@ test("después de borrarlo, el código ya no sirve", () => {
 
   assert.equal(codigoEsValido("sofi@gmail.com", codigo), false);
 });
+
+test("no deja pedir otro código antes de un minuto", () => {
+  const primero = crearCodigo("pepa@gmail.com");
+  const segundo = crearCodigo("pepa@gmail.com");
+
+  assert.match(primero, /^\d{6}$/);
+  assert.equal(segundo, null);
+});
