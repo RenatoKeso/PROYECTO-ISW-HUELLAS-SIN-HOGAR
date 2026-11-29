@@ -20,7 +20,7 @@ export const OPCIONES_HABILIDADES = [
   { valor: "OTRA", texto: " Otra" },
 ];
 
-const SOLO_LETRAS = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü' -]+$/;
+const SOLO_LETRAS = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]+$/;
 
 const vacioAUndefined = (valor) =>
   typeof valor !== "string" || valor.trim() === "" ? undefined : valor;

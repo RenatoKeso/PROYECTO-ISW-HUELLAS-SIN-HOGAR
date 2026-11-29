@@ -144,9 +144,9 @@ function VoluntariadoPage() {
             valor={valores.nombre}
             error={errores.nombre}
             maxLength={255}
-            onChange={(evento) =>
-              cambiar("nombre", evento.target.value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü' -]/g, ""))
-            }
+           onChange={(evento) =>
+           cambiar("nombre", evento.target.value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü ]/g, ""))
+          }
           />
           <Campo
             etiqueta="Teléfono"
@@ -213,7 +213,9 @@ function VoluntariadoPage() {
               error={errores.otraHabilidad}
               maxLength={255}
               placeholder="Ej: fotografía, carpintería..."
-              onChange={(evento) => cambiar("otraHabilidad", evento.target.value)}
+              onChange={(evento) =>
+              cambiar("otraHabilidad", evento.target.value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü ]/g, ""))
+            }
             />
           )}
 
