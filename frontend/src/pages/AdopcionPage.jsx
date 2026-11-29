@@ -1,3 +1,4 @@
+import { Dog, Cat, PawPrint, Venus, Mars, ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { listarAnimalesEnAdopcion } from "../services/adopcionesService.js";
@@ -13,16 +14,16 @@ import "../styles/adopcion.css";
 
 // Mientras no haya fotos en la base de datos, se muestra un dibujo segun la especie.
 const DIBUJOS = {
-  PERRO: "🐶",
-  GATO: "🐱",
-  OTRO: "🐾",
+  PERRO: <Dog size={48} />,
+  GATO: <Cat size={48} />,
+  OTRO: <PawPrint size={48} />,
 };
 
 function SimboloSexo({ sexo }) {
   if (sexo === "HEMBRA") {
     return (
       <span className="sexo sexo-hembra" role="img" aria-label="Hembra" title="Hembra">
-        ♀
+        <Venus size={16} />
       </span>
     );
   }
@@ -30,7 +31,7 @@ function SimboloSexo({ sexo }) {
   if (sexo === "MACHO") {
     return (
       <span className="sexo sexo-macho" role="img" aria-label="Macho" title="Macho">
-        ♂
+        <Mars size={16} />
       </span>
     );
   }
@@ -136,7 +137,7 @@ function AdopcionPage() {
 
   return (
     <section className="bloque">
-      <Link to="/" className="volver-link">← Volver al inicio</Link>
+      <Link to="/" className="volver-link"><ArrowLeft size={16} /> Volver al inicio</Link>
       <h2>Animales en adopción</h2>
       <p>
         Estos son los animales del refugio que esperan un hogar. Elige uno y

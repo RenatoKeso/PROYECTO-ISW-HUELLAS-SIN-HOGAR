@@ -1,3 +1,4 @@
+import { Ambulance, House, Handshake, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import perritos from "../assets/perritos.jpg";
 import mascotas from "../assets/mascotas.svg";
@@ -29,7 +30,7 @@ function HomePage() {
 
       <div className="inicio-accesos">
         <article className="acceso">
-          <span className="acceso-icono" aria-hidden="true">🚑</span>
+          <span className="acceso-icono" aria-hidden="true"><Ambulance size={28} /></span>
           <div>
             <strong>Rescate e ingreso</strong>
             <small>Recibimos animales de la calle y de otros refugios.</small>
@@ -37,7 +38,7 @@ function HomePage() {
         </article>
 
         <article className="acceso">
-          <span className="acceso-icono" aria-hidden="true">🏡</span>
+          <span className="acceso-icono" aria-hidden="true"><House size={28} /></span>
           <div>
             <strong>Adopción responsable</strong>
             <small>Evaluamos cada postulación con visitas previas.</small>
@@ -45,7 +46,7 @@ function HomePage() {
         </article>
 
         <article className="acceso">
-          <span className="acceso-icono" aria-hidden="true">🤝</span>
+          <span className="acceso-icono" aria-hidden="true"><Handshake size={28} /></span>
           <div>
             <strong>Voluntariado</strong>
             <small>Turnos para alimentar, pasear y acompañar.</small>

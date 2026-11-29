@@ -1,3 +1,4 @@
+import { Dog, Cat, PawPrint, ClipboardList, House, TriangleAlert, X, ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import Campo from "../components/ui/Campo.jsx";
 import { ApiError } from "../services/api.js";
@@ -21,7 +22,12 @@ const NOMBRES_MOTIVO = {
 };
 
 const NOMBRES_ESPECIE = { PERRO: "Perro", GATO: "Gato", OTRO: "Otro" };
-const EMOJI_ESPECIE = { PERRO: "🐶", GATO: "🐱", OTRO: "🐾" };
+const ICONO_ESPECIE = { PERRO: Dog, GATO: Cat, OTRO: PawPrint };
+
+function IconoEspecie({ especie, size = 28 }) {
+  const Icono = ICONO_ESPECIE[especie] ?? PawPrint;
+  return <Icono size={size} />;
+}
 const NOMBRES_SEXO = { MACHO: "Macho", HEMBRA: "Hembra", DESCONOCIDO: "Desconocido" };
 const NOMBRES_ESTADO = {
   ACTIVO: "En el refugio",
@@ -215,7 +221,7 @@ function ReporteDevolucionesPage({ usuario }) {
   function abrirReporteGenerado(reporte) {
   const nombreVoluntario = reporte.generadoPor?.nombre;
     setVentana({
-      icono: "📋",
+      icono: <ClipboardList size={28} />,
       titulo: "Reporte de devoluciones",
       subtitulo: `${formatearFechaCompartida(reporte.fechaDesde, { soloFecha: true })} al ${formatearFechaCompartida(reporte.fechaHasta, { soloFecha: true })}`,
       devoluciones: devolucionesDelReporte(reporte).sort((a, b) => new Date(a.fecha) - new Date(b.fecha)),
@@ -242,7 +248,7 @@ function ReporteDevolucionesPage({ usuario }) {
       }));
 
     setVentana({
-      icono: EMOJI_ESPECIE[datosAnimal.ficha?.especie] ?? "🐾",
+      icono: <IconoEspecie especie={datosAnimal.ficha?.especie} />,
       titulo: `Reporte de ${datosAnimal.animal}`,
       subtitulo: datosAnimal.codigoAnimal,
       devoluciones: datosAnimal.devoluciones,
@@ -286,13 +292,13 @@ function ReporteDevolucionesPage({ usuario }) {
           <p className="bajada">¿Qué quieres hacer hoy?</p>
           <div className="opciones">
           <button type="button" className="opcion" onClick={abrirRegistrar}>
-          <span className="opcion-icono">🐾</span>
+          <span className="opcion-icono"><PawPrint size={28} /></span>
           <span className="opcion-titulo">Registrar devolución</span>
           <span className="opcion-texto">Anota cuando un animal vuelve al refugio, con su motivo.</span>
           </button>
           {puedeVerReportes && (
           <button type="button" className="opcion opcion-cafe" onClick={() => setPantalla("reporte")}>
-          <span className="opcion-icono">📋</span>
+          <span className="opcion-icono"><ClipboardList size={28} /></span>
           <span className="opcion-titulo">Generar reporte</span>
           <span className="opcion-texto">Revisa las devoluciones por fecha y motivo, y los reportes guardados.</span>
          </button>
@@ -300,9 +306,9 @@ function ReporteDevolucionesPage({ usuario }) {
     </div>
 
           <div className="decoracion">
-            <span className="huella huella-1">🐾</span>
-            <span className="huella huella-2">🐾</span>
-            <span className="huella huella-3">🐾</span>
+            <span className="huella huella-1"><PawPrint /></span>
+            <span className="huella huella-2"><PawPrint /></span>
+            <span className="huella huella-3"><PawPrint /></span>
             <div className="decoracion-texto">
               <p className="decoracion-titulo">Cada regreso también es una nueva oportunidad</p>
               <p className="decoracion-bajada">Saber por qué volvió nos ayuda a encontrarle el hogar ideal.</p>
@@ -313,13 +319,13 @@ function ReporteDevolucionesPage({ usuario }) {
 )}
 {pantalla === "registrar" && (
   <div className="pantalla">
-    <button type="button" className="volver" onClick={() => setPantalla("portada")}>← Volver</button>
+    <button type="button" className="volver" onClick={() => setPantalla("portada")}><ArrowLeft size={16} /> Volver</button>
     <h2>Registrar devolución</h2>
     <p className="bajada">Anota cuando un animal adoptado vuelve al refugio.</p>
 
     {postulaciones.length === 0 ? (
             <div className="sin-animales">
-        <span className="opcion-icono">🏡</span>
+        <span className="opcion-icono"><House size={28} /></span>
         <h3>¡Todos en casa!</h3>
         <p>
           Por ahora no hay animales adoptados que se puedan devolver.
@@ -340,14 +346,14 @@ function ReporteDevolucionesPage({ usuario }) {
               { valor: "", texto: "Seleccione..." },
               ...postulaciones.map((p) => ({
                 valor: String(p.id),
-                texto: `${EMOJI_ESPECIE[p.fichaAnimal.especie] ?? "🐾"} ${p.fichaAnimal.nombre} · lo adoptó ${p.nombrePostulante} el ${formatearFechaLarga(p.fechaEntrega)}`,
+                texto: `${<IconoEspecie especie={p.fichaAnimal.especie} />} ${p.fichaAnimal.nombre} · lo adoptó ${p.nombrePostulante} el ${formatearFechaLarga(p.fechaEntrega)}`,
               })),
             ]}
             ancho
           />
           {elegida && (
             <div className="ficha-elegida campo-ancho">
-              <span className="opcion-icono">{EMOJI_ESPECIE[elegida.fichaAnimal.especie] ?? "🐾"}</span>
+              <span className="opcion-icono"><IconoEspecie especie={elegida.fichaAnimal.especie} /></span>
               <div>
                 <h3>
                   {elegida.fichaAnimal.nombre} <small>{elegida.fichaAnimal.codigoAnimal}</small>
@@ -415,13 +421,13 @@ function ReporteDevolucionesPage({ usuario }) {
     )}
 
     {exitoRegistro && <p className="mensaje mensaje-exito">{exitoRegistro}</p>}
-    {avisoRegistro && <p className="mensaje mensaje-alerta">⚠️ {avisoRegistro}</p>}
+    {avisoRegistro && <p className="mensaje mensaje-alerta"><TriangleAlert size={18} />{avisoRegistro}</p>}
     {mensajeRegistro && <p className="mensaje mensaje-error">{mensajeRegistro}</p>}
   </div>
 )}
       {pantalla === "reporte" && (
         <div className="pantalla">
-          <button type="button" className="volver" onClick={() => setPantalla("portada")}>← Volver</button>
+          <button type="button" className="volver" onClick={() => setPantalla("portada")}><ArrowLeft size={16} /> Volver</button>
           <h2>Reporte de devoluciones</h2>
           <p className="bajada">Revisa las devoluciones registradas en un rango de fechas.</p>
 
@@ -480,7 +486,7 @@ function ReporteDevolucionesPage({ usuario }) {
               <div className="lista-animales">
                 {animales.map((datosAnimal) => (
                   <article key={datosAnimal.codigoAnimal} className="fila-animal">
-                    <div className="avatar-fila">{EMOJI_ESPECIE[datosAnimal.ficha?.especie] ?? "🐾"}</div>
+                    <div className="avatar-fila"><IconoEspecie especie={datosAnimal.ficha?.especie} /></div>
                     <div className="info-fila">
                       <h3>{datosAnimal.animal}</h3>
                       <p>
@@ -503,12 +509,12 @@ function ReporteDevolucionesPage({ usuario }) {
 
       {pantalla === "reporte" && (
         <div className="fila-mascotas" aria-hidden="true">
-          <span className="patita p1">🐾</span>
-          <span className="patita p2">🐾</span>
-          <span className="patita p3">🐾</span>
-          <span className="patita p4">🐾</span>
-          <span className="patita p5">🐾</span>
-          <span className="patita p6">🐾</span>
+          <span className="patita p1"><PawPrint /></span>
+          <span className="patita p2"><PawPrint /></span>
+          <span className="patita p3"><PawPrint /></span>
+          <span className="patita p4"><PawPrint /></span>
+          <span className="patita p5"><PawPrint /></span>
+          <span className="patita p6"><PawPrint /></span>
           <img src={mascotas} alt="" />
           <img src={mascotas} alt="" />
         </div>
@@ -519,7 +525,7 @@ function ReporteDevolucionesPage({ usuario }) {
           <div className={fichaAbierta ? "ventanas-juntas con-ficha" : "ventanas-juntas"}>
             <div className="ficha-animal ventana-reporte" onClick={(e) => e.stopPropagation()}>
               <div className="cabecera-ficha"></div>
-              <button type="button" className="cerrar-ficha" onClick={cerrarVentana}>✕</button>
+              <button type="button" className="cerrar-ficha" onClick={cerrarVentana}><X size={20} /></button>
               <div className="avatar-ficha">{ventana.icono}</div>
               <h3>{ventana.titulo}</h3>
               <span className="codigo-ficha">{ventana.subtitulo}</span>
@@ -576,7 +582,7 @@ function ReporteDevolucionesPage({ usuario }) {
 
                   {ventana.repetidos.map((repetido) => (
                     <p key={`${repetido.codigoAnimal}-${repetido.motivo}`} className="mensaje mensaje-alerta">
-                      ⚠️ {repetido.animal} fue devuelto {repetido.cantidad} veces por {NOMBRES_MOTIVO[repetido.motivo]}
+                      <TriangleAlert size={18} /> {repetido.animal} fue devuelto {repetido.cantidad} veces por {NOMBRES_MOTIVO[repetido.motivo]}
                     </p>
                   ))}
                 </>
@@ -604,8 +610,8 @@ function ReporteDevolucionesPage({ usuario }) {
             {fichaAbierta && (
               <div className="ficha-animal ficha-lado" onClick={(e) => e.stopPropagation()}>
                 <div className="cabecera-ficha"></div>
-                <button type="button" className="cerrar-ficha" onClick={() => setFichaAbierta(null)}>✕</button>
-                <div className="avatar-ficha">{EMOJI_ESPECIE[fichaAbierta.ficha.especie]}</div>
+                <button type="button" className="cerrar-ficha" onClick={() => setFichaAbierta(null)}><X size={20} /></button>
+                <div className="avatar-ficha"><IconoEspecie especie={fichaAbierta.ficha.especie} /></div>
                 <h3>{fichaAbierta.animal}</h3>
                 <span className="codigo-ficha">{fichaAbierta.codigoAnimal}</span>
                 <div className="datos-ficha">

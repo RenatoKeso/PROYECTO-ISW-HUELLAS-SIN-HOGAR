@@ -1,3 +1,4 @@
+import { Sparkles, FileText, Undo2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   listarPostulacionesVoluntario,
@@ -107,7 +108,7 @@ function TarjetaPostulacion({ postulacion, alRevisar, alDeshacer }) {
         {postulacion.habilidades.map((habilidad) => (
           <span key={habilidad} className="chip">
             {habilidad === "OTRA" && postulacion.otraHabilidad
-              ? `✨ ${postulacion.otraHabilidad}`
+              ? <><Sparkles size={14} /> {postulacion.otraHabilidad}</>
               : textoDe(OPCIONES_HABILIDADES, habilidad)}
           </span>
         ))}
@@ -122,7 +123,7 @@ function TarjetaPostulacion({ postulacion, alRevisar, alDeshacer }) {
             verCurriculumPostulacion(postulacion.id).catch((errorCv) => setError(errorCv.message))
           }
         >
-          📄 Ver currículum
+          <FileText size={16} /> Ver currículum
         </button>
       )}
       <p className="texto-suave">Postuló el {formatearFecha(postulacion.createdAt)}</p>
@@ -187,7 +188,7 @@ function TarjetaPostulacion({ postulacion, alRevisar, alDeshacer }) {
             </div>
           ) : (
             <button type="button" className="boton-mini" onClick={() => setDeshaciendo(true)}>
-              ↩ Deshacer
+              <Undo2 size={16} /> Deshacer
             </button>
           )}
 

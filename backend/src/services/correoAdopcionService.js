@@ -54,15 +54,15 @@ export function armarCorreoAprobacion(postulacion) {
 
   return {
     para: postulacion.emailPostulante,
-    asunto: `¡Tu postulación para adoptar a ${nombreAnimal} fue aprobada! 🐾`,
+    asunto: `¡Tu postulación para adoptar a ${nombreAnimal} fue aprobada! `,
     html: plantillaCorreo(
-      "¡Tu postulación fue aprobada! 🎉",
+      "¡Tu postulación fue aprobada! ",
       `<p>Hola <b>${nombre}</b>,</p>
           <p>Revisamos tu postulación para adoptar a <b>${animal}</b> y fue aprobada.</p>
           <p>El siguiente paso es que vengas al refugio a ${conocerlo}. Puedes venir
             <b>${HORARIO_VISITAS}</b>.</p>
           <p>Después de esa visita te contaremos cómo sigue el proceso.</p>
-          <p>¡Gracias por querer darle un hogar! 🐶🐱</p>`,
+          <p>¡Gracias por querer darle un hogar!</p>`,
     ),
   };
 }
@@ -88,7 +88,7 @@ export function armarCorreoRechazo(postulacion, motivo = postulacion.observacion
     para: postulacion.emailPostulante,
     asunto: `Respuesta a tu postulación para adoptar a ${nombreAnimal}`,
     html: plantillaCorreo(
-      "Gracias por postular 🐾",
+      "Gracias por postular",
       `<p>Hola <b>${nombre}</b>,</p>
           <p>Gracias por querer adoptar a <b>${animal}</b>. Revisamos tu postulación y
             esta vez no pudimos aprobarla.</p>
@@ -96,7 +96,7 @@ export function armarCorreoRechazo(postulacion, motivo = postulacion.observacion
           <p style="white-space: pre-line;">${escaparHtml(motivo)}</p>
           <p>Te invitamos a conocer a los otros animales que siguen esperando un hogar
             en nuestro catálogo.</p>
-          <p>¡Gracias por tu interés en adoptar! 🐶🐱</p>`,
+          <p>¡Gracias por tu interés en adoptar!</p>`,
     ),
   };
 }
@@ -123,15 +123,15 @@ export function armarCorreoAdoptadoPorOtro(postulacion) {
 
   return {
     para: postulacion.emailPostulante,
-    asunto: `${nombreAnimal} ya encontró un hogar 🏡`,
+    asunto: `${nombreAnimal} ya encontró un hogar`,
     html: plantillaCorreo(
-      `${animal} ya encontró un hogar 🏡`,
+      `${animal} ya encontró un hogar`,
       `<p>Hola <b>${nombre}</b>,</p>
           <p>Gracias por postular para adoptar a <b>${animal}</b>. Te contamos que
             ya fue ${adoptado} por otro postulante, así que tu postulación quedó cerrada.</p>
           <p>Te invitamos a conocer a los otros animales que siguen esperando un hogar
             en nuestro catálogo.</p>
-          <p>¡Gracias por querer darle un hogar! 🐶🐱</p>`,
+          <p>¡Gracias por querer darle un hogar!</p>`,
     ),
   };
 }
