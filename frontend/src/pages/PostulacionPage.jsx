@@ -1,3 +1,4 @@
+import { Dog, Cat, PawPrint, ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Campo from "../components/ui/Campo.jsx";
@@ -17,7 +18,7 @@ import { hoyLocal } from "../utils/formatoAdopcion.js";
 import { urlImagen } from "../utils/urlImagen.js";
 import "../styles/postulaciones.css";
 
-const DIBUJOS = { PERRO: "🐶", GATO: "🐱", OTRO: "🐾" };
+const DIBUJOS = { PERRO: <Dog size={48} />, GATO: <Cat size={48} />, OTRO: <PawPrint size={48} /> };
 
 // Todos parten vacios ("") porque asi los entregan los inputs. La casilla de
 // los seguimientos es la excepcion: parte en false (sin marcar).
@@ -120,7 +121,7 @@ function PostulacionPage() {
 
   return (
     <section className="bloque">
-      <Link to="/adopcion" className="volver-link">← Volver al catálogo</Link>
+      <Link to="/adopcion" className="volver-link"><ArrowLeft size={16} /> Volver al catálogo</Link>
 
       <div className="postulacion-animal">
         {/* Si la ficha tiene imagen se muestra; si no, el dibujo de la especie. */}

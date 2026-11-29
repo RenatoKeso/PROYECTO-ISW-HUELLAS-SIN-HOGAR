@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
 
 function esVentanaSuperior(contenedor) {
@@ -62,7 +63,7 @@ function VentanaModal({
             onClick={alCerrar}
             aria-label="Cerrar ventana"
           >
-            ✕
+          <X size={20} />
           </button>
         )}
 

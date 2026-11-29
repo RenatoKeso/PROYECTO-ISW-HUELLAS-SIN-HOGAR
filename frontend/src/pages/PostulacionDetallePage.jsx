@@ -1,3 +1,4 @@
+import { TriangleAlert, ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Campo from "../components/ui/Campo.jsx";
@@ -30,7 +31,7 @@ function AlertaAntecedentes({ antecedentes }) {
   return (
     <div className="alerta-antecedentes" role="alert">
       <p className="alerta-titulo">
-        ⚠ Este postulante registra{" "}
+        <TriangleAlert size={18} /> Este postulante registra{" "}
         {antecedentes.cantidad === 1
           ? "1 devolución anterior"
           : `${antecedentes.cantidad} devoluciones anteriores`}
@@ -167,7 +168,7 @@ function PostulacionDetallePage() {
   if (error) {
     return (
       <section className="bloque">
-        <Link to="/postulaciones" className="volver-link">← Volver a postulaciones</Link>
+        <Link to="/postulaciones" className="volver-link"><ArrowLeft size={16} /> Volver a postulaciones</Link>
         <p className="mensaje mensaje-error">{error}</p>
       </section>
     );
@@ -191,7 +192,7 @@ function PostulacionDetallePage() {
 
   return (
     <section className="bloque">
-      <Link to="/postulaciones" className="volver-link">← Volver a postulaciones</Link>
+      <Link to="/postulaciones" className="volver-link"><ArrowLeft size={16} /> Volver a postulaciones</Link>
 
       <div className="detalle-encabezado">
         <h2>Postulación de {postulacion.nombrePostulante}</h2>

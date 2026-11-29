@@ -1,3 +1,4 @@
+import { House, Dog, FilePen, Siren, Stethoscope, Undo2, ClipboardList, HandHeart, CalendarDays, LogOut, Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Routes, Route, Link, NavLink, Navigate, matchPath, useLocation, } from "react-router-dom";
 import HomePage from "./pages/HomePage.jsx";
@@ -131,7 +132,7 @@ function App() {
                 onClick={() => setMenuAbierto(!menuAbierto)}
                 aria-label="Abrir menú"
               >
-                ☰
+              <Menu size={22} />
               </button>
             </div>
           ) : (
@@ -150,28 +151,28 @@ function App() {
         {usuario && !esLogin && (
           <aside className={menuAbierto ? "menu-lateral abierto" : "menu-lateral"}>
             <nav>
-              <NavLink to="/" end>🏠 Inicio</NavLink>
-              <NavLink to="/adopcion" end>🐶 Adopción</NavLink>
+              <NavLink to="/" end><House size={18} /> Inicio</NavLink>
+              <NavLink to="/adopcion" end><Dog size={18} /> Adopción</NavLink>
 
               {puedeGestionarFichas(usuario) && (
-                <NavLink to="/registro">📝 Registro de animales</NavLink>
+                <NavLink to="/registro"><FilePen size={18} /> Registro de animales</NavLink>
               )}
 
               {puedeConsultarAlertas(usuario) && (
-                <NavLink to="/salud/alertas">🚨 Alertas sanitarias</NavLink>
+                <NavLink to="/salud/alertas"><Siren size={18} /> Alertas sanitarias</NavLink>
               )}
 
               {puedeConsultarRegistroMedico(usuario) && (
-                <NavLink to="/salud/registros-medicos">🩺 Registro médico</NavLink>
+                <NavLink to="/salud/registros-medicos"><Stethoscope size={18} /> Registro médico</NavLink>
               )}
 
               {(puedeConsultarReportesDevolucion(usuario) ||
                 puedeRegistrarDevoluciones(usuario)) && (
-                  <NavLink to="/reportes/devoluciones">↩️ Devoluciones</NavLink>
+                  <NavLink to="/reportes/devoluciones"><Undo2 size={18} /> Devoluciones</NavLink>
                 )}
 
               {puedeGestionarAdopciones(usuario) && (
-                <NavLink to="/postulaciones">📋 Postulaciones</NavLink>
+                <NavLink to="/postulaciones"><ClipboardList size={18} /> Postulaciones</NavLink>
               )}
 
               {puedeGestionarDonaciones(usuario) && (
@@ -181,11 +182,11 @@ function App() {
               )}
 
               {puedeRevisarPostulacionesVoluntario(usuario) && (
-                <NavLink to="/voluntariado/postulaciones">🙋 Postulaciones Voluntario</NavLink>
+                <NavLink to="/voluntariado/postulaciones"><HandHeart size={18} /> Postulaciones Voluntario</NavLink>
               )}
 
               {puedeConsultarTurnos(usuario) && (
-                <NavLink to="/turnos" end>📅 Turnos</NavLink>
+                <NavLink to="/turnos" end><CalendarDays size={18} /> Turnos</NavLink>
               )}
 
               <button
@@ -194,7 +195,7 @@ function App() {
                 onClick={cerrarSesion}
                 disabled={cerrandoSesion}
               >
-                🚪 {cerrandoSesion ? "Cerrando..." : "Cerrar sesión"}
+                <LogOut size={18} /> {cerrandoSesion ? "Cerrando..." : "Cerrar sesión"}
               </button>
             </nav>
           </aside>
