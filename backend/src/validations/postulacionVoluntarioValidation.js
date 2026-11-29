@@ -25,7 +25,7 @@ export const ESTADO_POSTULACION_VOLUNTARIO_VALUES = ["EN_REVISION", "ACEPTADA", 
 
 export const DECISION_POSTULACION_VOLUNTARIO_VALUES = ["ACEPTADA", "RECHAZADA"];
 
-export const SOLO_LETRAS = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü' -]+$/;
+export const SOLO_LETRAS = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]+$/;
 
 export const postulacionVoluntarioSchema = z
   .strictObject({
