@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { loginSchema } from "../validations/authValidation.js";
@@ -393,7 +394,8 @@ export default function LoginPage({
         </div>
 
         <Link className="login-volver" to="/">
-          ← Volver al inicio
+          <ArrowLeft size={20} />
+          Volver al inicio
         </Link>
       </div>
     </section>

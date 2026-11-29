@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { useState } from "react";
 import Campo from "../ui/Campo.jsx";
 import Mensaje from "../ui/Mensaje.jsx";
@@ -5,7 +6,7 @@ import { useFormulario } from "../../hooks/useFormulario.js";
 import {
   descargarActaEntrega,
   formalizarEntrega,
-  marcarSeguimientoRealizado,
+  marcarSeguimientoRealizado, 
   omitirVisitaHogar,
   registrarVisita,
 } from "../../services/adopcionesService.js";
@@ -31,12 +32,12 @@ function Dato({ etiqueta, children }) {
   );
 }
 
-// Un paso del proceso: numero (o ✓ si esta listo), titulo y contenido.
+
 function Paso({ numero, titulo, estado, children }) {
   return (
     <section className={`paso paso-${estado}`}>
       <div className="paso-numero" aria-hidden="true">
-        {estado === "listo" ? "✓" : numero}
+        {estado === "listo" ? <Check size={20} /> : numero}
       </div>
       <div className="paso-cuerpo">
         <h3>{titulo}</h3>

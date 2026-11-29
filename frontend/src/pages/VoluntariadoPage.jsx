@@ -1,3 +1,4 @@
+import { ArrowLeft, CircleCheck } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Campo from "../components/ui/Campo.jsx";
@@ -67,7 +68,7 @@ function VoluntariadoPage() {
     esquema: postulacionVoluntarioFormSchema,
     enviar: enviarPostulacionVoluntario,
     mensajeExito:
-      "¡Postulación enviada! 🐾 La encargada de voluntariado la revisará y te contactará.",
+      "¡Postulación enviada! La encargada de voluntariado la revisará y te contactará.",
   });
 
   const { valores, errores, cambiar } = formulario;
@@ -126,7 +127,7 @@ function VoluntariadoPage() {
 
   return (
     <section className="bloque voluntariado">
-      <Link to="/" className="volver-link">← Volver al inicio</Link>
+      <Link to="/" className="volver-link"><ArrowLeft size={16} /> Volver al inicio</Link>
 
       <h2>Quiero ser voluntario </h2>
       <p className="texto-suave">
@@ -143,9 +144,9 @@ function VoluntariadoPage() {
             valor={valores.nombre}
             error={errores.nombre}
             maxLength={255}
-            onChange={(evento) =>
-              cambiar("nombre", evento.target.value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü' -]/g, ""))
-            }
+           onChange={(evento) =>
+           cambiar("nombre", evento.target.value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü ]/g, ""))
+          }
           />
           <Campo
             etiqueta="Teléfono"
@@ -212,7 +213,9 @@ function VoluntariadoPage() {
               error={errores.otraHabilidad}
               maxLength={255}
               placeholder="Ej: fotografía, carpintería..."
-              onChange={(evento) => cambiar("otraHabilidad", evento.target.value)}
+              onChange={(evento) =>
+              cambiar("otraHabilidad", evento.target.value.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñÜü ]/g, ""))
+            }
             />
           )}
 
@@ -230,7 +233,7 @@ function VoluntariadoPage() {
             <span>Currículum en PDF (opcional, máximo 2 MB)</span>
             <label className="subir-cv">
               <input type="file" accept="application/pdf" onChange={elegirCurriculum} hidden />
-              {valores.curriculumNombre ? `✅ ${valores.curriculumNombre}` : "Elegir archivo"}
+              {valores.curriculumNombre ? <><CircleCheck size={16} /> {valores.curriculumNombre}</> : "Elegir archivo"}
             </label>
             {errores.curriculumBase64 && <span className="campo-error">{errores.curriculumBase64}</span>}
           </div>

@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -144,7 +145,7 @@ export default function RegistroPage() {
             </div>
 
             <span className="registro-hub-abrir">
-              Abrir <span aria-hidden="true">→</span>
+              Abrir <ArrowRight size={16} aria-hidden="true" />
             </span>
           </Link>
         ))}

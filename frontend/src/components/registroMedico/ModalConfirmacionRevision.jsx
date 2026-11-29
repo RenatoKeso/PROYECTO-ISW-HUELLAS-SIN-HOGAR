@@ -1,3 +1,4 @@
+import { X } from "lucide-react";
 import { formatearFechaLarga } from "../../utils/formatoAdopcion.js";
 import { estadoSaludActual } from "../../utils/filtrosHistorialMedico.js";
 import {
@@ -48,7 +49,7 @@ export default function ModalConfirmacionRevision({
         onClick={onCerrar}
         aria-label="Cerrar confirmación"
       >
-        ✕
+        <X size={20} />
       </button>
 
       <div className="confirmacion-revision">

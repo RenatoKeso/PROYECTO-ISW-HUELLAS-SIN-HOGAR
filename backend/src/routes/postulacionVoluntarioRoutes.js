@@ -13,12 +13,37 @@ import {
 } from "../validations/postulacionVoluntarioValidation.js";
 import { postular, listar, revisar, deshacer, verCurriculum, pedirCodigo } from "../controllers/postulacionVoluntarioController.js";
 
+function limitarCodigos() {
+  const pedidos = new Map();
+
+  return (req, res, next) => {
+    const ahora = Date.now();
+    const dato = pedidos.get(req.ip);
+
+    if (!dato || dato.hasta <= ahora) {
+      pedidos.set(req.ip, { cantidad: 1, hasta: ahora + 15 * 60 * 1000 });
+      return next();
+    }
+
+    if (dato.cantidad >= 10) {
+      return res.status(429).json({
+        message: "Pediste demasiados códigos. Intenta más tarde",
+        code: "LIMITE_CODIGOS",
+      });
+    }
+
+    dato.cantidad += 1;
+    next();
+  };
+}
+
 export function crearPostulacionVoluntarioRouter({ autenticar = crearAutenticacion() } = {}) {
   const router = Router();
 
   const soloEquipoVoluntariado = [autenticar, autorizarAccion(puedeRevisarPostulacionesVoluntario)];
+    
+  router.post("/codigo", limitarCodigos(), validarEsquema(pedirCodigoSchema), capturarErrores(pedirCodigo));
 
-  router.post("/codigo", validarEsquema(pedirCodigoSchema), capturarErrores(pedirCodigo));
 
   router.post("/", validarEsquema(postulacionVoluntarioSchema), capturarErrores(postular));
 
